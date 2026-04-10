@@ -1,0 +1,46 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'style.css' %}">
+
+<div class="container">
+  
+
+  <h1>Add Task</h1>
+<form method="post">{% csrf_token %}
+    <input type="text" name="title" placeholder="Task Title" required><br>
+    <textarea name="description" placeholder="Description"></textarea><br>
+    <select name="user">
+        {% for u in users %}<option value="{{ u.id }}">{{ u.username }}</option>{% endfor %}
+    </select><br>
+    <button type="submit">Create Task</button>
+</form>
+'''
+<h1>Manage Tasks</h1>
+<ul>
+{% for t in tasks %}
+    <li>{{ t.title }} - {{ t.user.username }} - {{ t.status }}
+        <a href="{% url 'edit_task' t.id %}">Edit</a>
+        <a href="{% url 'delete_task' t.id %}">Delete</a>
+    </li>
+{% endfor %}
+</ul>
+'''
+
+<h1>Edit Task</h1>
+<form method="post">{% csrf_token %}
+    <input type="text" name="title" value="{{ task.title }}" required><br>
+    <textarea name="description">{{ task.description }}</textarea><br>
+    <select name="status">
+        <option value="pending" {% if task.status == 'pending' %}selected{% endif %}>Pending</option>
+        <option value="completed" {% if task.status == 'completed' %}selected{% endif %}>Completed</option>
+    </select><br>
+    <select name="user">
+        {% for u in users %}
+            <option value="{{ u.id }}" {% if u.id == task.user.id %}selected{% endif %}>{{ u.username }}</option>
+        {% endfor %}
+    </select><br>
+    <button type="submit">Save</button>
+</form>
+'''
+
+
+</div>

@@ -1,0 +1,16 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'style.css' %}">
+
+<div class="container">
+  <h1>Manage Users</h1>
+<ul>
+{% for u in users %}
+    <li>{{ u.username }}
+        <form method="post" style="display:inline">{% csrf_token %}
+            <input type="hidden" name="user_id" value="{{ u.id }}">
+            <button type="submit">Delete</button>
+        </form>
+    </li>
+{% endfor %}
+</ul>
+</div>

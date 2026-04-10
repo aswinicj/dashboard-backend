@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<h3 class="mb-4">Users</h3>
+
+<div class="row">
+{% for u in users %}
+<div class="col-md-4">
+<div class="card p-3 mb-3">
+<h5>{{ u.username }}</h5>
+<p>{{ u.email }}</p>
+
+<form method="post">
+{% csrf_token %}
+<input type="hidden" name="user_id" value="{{ u.id }}">
+<button class="btn btn-danger btn-sm">Delete</button>
+</form>
+
+</div>
+</div>
+{% endfor %}
+</div>
+
+{% endblock %}

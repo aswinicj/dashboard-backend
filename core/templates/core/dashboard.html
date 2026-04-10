@@ -1,0 +1,45 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'style.css' %}">
+
+<h3 class="mb-4 fw-bold">Dashboard</h3>
+
+
+
+<div class="row g-4">
+
+    <div class="col-md-3">
+        <div class="card dashboard-card text-center p-4">
+            <h6 class="text-muted">Total Users</h6>
+            <h1 class="fw-bold">{{ total_users }}</h1>
+           
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card dashboard-card text-center p-4">
+            <h6 class="text-muted">Total Tasks</h6>
+            <h1 class="fw-bold">{{ total_tasks }}</h1>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card dashboard-card text-center p-4 success-card">
+            <h6>Completed</h6>
+            <h1 class="fw-bold">{{ completed_tasks }}</h1>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card dashboard-card text-center p-4 danger-card">
+            <h6>Pending</h6>
+            <h1 class="fw-bold">{{ pending_tasks }}</h1>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

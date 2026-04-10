@@ -1,0 +1,29 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<div class="card form-center">
+    <h2>Edit Task</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input name="title" value="{{ task.title }}">
+
+        <textarea name="description">{{ task.description }}</textarea>
+
+        <select name="status">
+            <option value="pending" {% if task.status == 'pending' %}selected{% endif %}>
+                Pending
+            </option>
+            <option value="completed" {% if task.status == 'completed' %}selected{% endif %}>
+                Completed
+            </option>
+        </select>
+
+        <button class="btn btn-success" style="width:100%;">
+            Update
+        </button>
+    </form>
+</div>
+
+{% endblock %}

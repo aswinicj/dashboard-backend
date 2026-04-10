@@ -1,0 +1,33 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<div class="card">
+    <h2>Manage Tasks</h2>
+
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>User</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for t in tasks %}
+        <tr>
+            <td>{{ t.title }}</td>
+            <td>{{ t.user.username }}</td>
+            <td>
+                <span class="badge {% if t.status == 'completed' %}badge-success{% else %}badge-warning{% endif %}">
+                    {{ t.status }}
+                </span>
+            </td>
+            <td>
+                <a href="{% url 'edit_task' t.id %}" class="btn btn-warning">Edit</a>
+                <a href="{% url 'delete_task' t.id %}" class="btn btn-danger">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}
